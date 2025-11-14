@@ -1,0 +1,39 @@
+# Binaries
+mqtt-capture
+*.exe
+*.dll
+*.so
+*.dylib
+bin/*
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool
+*.out
+
+# Dependency directories
+vendor/
+
+# Go workspace file
+go.work
+go.work.sum
+
+# Configuration files with potential secrets
+config.yaml
+*.jsonl
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+config.local.yaml
+mqtt_capture.jsonl
+.claude

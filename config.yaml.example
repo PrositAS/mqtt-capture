@@ -1,0 +1,63 @@
+# MQTT Broker Configuration
+mqtt:
+  # MQTT broker address (hostname or IP)
+  broker: "mqtt.example.com"
+
+  # MQTT broker port (1883 for non-TLS, 8883 for TLS)
+  port: 1883
+
+  # Unique client identifier for this capture instance
+  client_id: "mqtt-capture-001"
+
+  # Authentication credentials (can be set via env vars MQTT_USERNAME and MQTT_PASSWORD)
+  username: ""
+  password: ""
+
+  # TLS/SSL configuration
+  use_tls: false
+  cert_file: ""
+  skip_verify: false  # WARNING: Only use in development
+
+  # Connection settings
+  keep_alive: 30      # Seconds
+  clean_start: false  # Set to true to start fresh session
+
+  # Topics to subscribe to (supports wildcards: # for multi-level, + for single-level)
+  topics:
+    - "#"  # Subscribe to all topics
+    # - "sensors/#"
+    # - "devices/+/status"
+
+# Capture Configuration
+capture:
+  # Output file path (JSONL format)
+  output_file: "./mqtt_capture.jsonl"
+
+  # Internal message buffer size (number of messages)
+  buffer_size: 5000
+
+  # Maximum message size in memory (MB)
+  max_message_mb: 100
+
+  # How often to flush buffer to disk (seconds)
+  flush_interval_s: 5
+
+  # File rotation settings (0 = disabled)
+  rotate_size_mb: 0
+  max_files: 0
+
+# Duration Configuration
+duration:
+  # How long to capture messages (0 = unlimited, until Ctrl+C)
+  seconds: 3600  # 1 hour = 3600 seconds
+
+  # Graceful shutdown timeout (seconds)
+  shutdown_timeout_s: 30
+
+# Logging Configuration
+logging:
+  # Log level: debug, info, warn, error
+  level: "info"
+
+  # Log format: text, json
+  format: "text"
