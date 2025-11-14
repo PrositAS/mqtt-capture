@@ -36,3 +36,4 @@ Thumbs.db
 
 config.local.yaml
 mqtt_capture.jsonl
+.claude
